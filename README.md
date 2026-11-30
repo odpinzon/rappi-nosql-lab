@@ -11,3 +11,6 @@ Versión inicial: un producto por pedido desde interfaz, catálogos de demostrac
 
 ## Actualización v1.1
 Reemplazar app.py, db.py y lab.py en el repositorio existente. Mantener Secrets y URL. Tras el despliegue, entrar como administrador y pulsar Inicializar esquema e índices antes de crear pedidos nuevos. No borra datos. Los pedidos anteriores pueden carecer de fecha_actualizacion y del estado LISTO_PARA_RECOGER en su historial; no se reescriben. Generar primero 100 pedidos, semilla 42, perfil Mixto. Los lotes son aditivos y se confirman en bloques de 100; si hay interrupción, repetir parámetros. No ejecutar generación simultánea desde varias sesiones: el límite total es una comprobación previa, no un bloqueo distribuido. El límite incluye pedidos previos. Para llegar a 10.000 exactos se requiere ajustar el lote o usar una base aislada. No se han ejecutado pruebas contra Atlas desde el entorno de desarrollo.
+
+## Actualización v1.2
+Reemplazar app.py y añadir advanced.py y advanced_ui.py en la raíz. No cambia db.py, lab.py, dependencias ni esquemas. No requiere reinicialización. Los laboratorios exportan JSON con parámetros, CSV y gráficos HTML interactivos (sharding). Son modelos educativos, no pruebas de infraestructura. Diagnóstico administrativo muestra código MongoDB sin detalles sensibles.

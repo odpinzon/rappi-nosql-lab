@@ -5,8 +5,10 @@ import hmac,time,statistics
 from bson import json_util
 from lab import *
 import db as store
+import advanced_ui
+from pymongo.errors import OperationFailure
 st.set_page_config(page_title='Rappi NoSQL Lab',page_icon='📦',layout='wide')
-st.title('Rappi NoSQL Lab · v1.1')
+st.title('Rappi NoSQL Lab · v1.2')
 st.caption('Proyecto académico independiente · Datos exclusivamente sintéticos')
 page=st.sidebar.radio('Módulos',['Dashboard','Gestión de pedidos','Explorador NoSQL','Capacidad','Sharding','Replicación','Validación'])
 @st.cache_resource
@@ -23,15 +25,11 @@ try:
     if uri: db=connection(uri).get_database('rappi_lab')
 except Exception: st.sidebar.warning('No se pudo conectar a Atlas. Revisa configuración.')
 if page=='Capacidad':
-    st.header('Proyección teórica de almacenamiento'); daily=st.selectbox('Pedidos diarios',[10000,50000,100000]); k=st.slider('Shards',2,6,3); r=st.selectbox('Copias',[3,5]); o=st.slider('Margen índices (%)',0,50,25); f=st.slider('Espacio libre (%)',0,50,30)
-    for label,v in zip(['Bruto anual','Por shard','Con replicación','Provisionado total'],capacity(daily,k,r,o,f)): st.metric(label,f'{v:,.2f} GB')
-    st.caption('365 días, 2 KiB por pedido y seis eventos de 0,5 KiB. Sin compresión ni backups.')
+    advanced_ui.capacity()
 elif page=='Sharding':
-    st.header('Simulación de particionamiento'); n=st.selectbox('Pedidos',[10000,50000,100000]); k=st.selectbox('Shards',[2,3,4,6]); skew=st.checkbox('Demanda concentrada',True); strategy=st.selectbox('Estrategia',['ID por rango','Ciudad','Fecha por rango','Hash']); a,b=distribution(n,k,strategy,skew)
-    df=pd.DataFrame({'Shard':[str(i+1) for i in range(k)],'Acumulados':a,'Recientes':b}); st.plotly_chart(px.bar(df,x='Shard',y=['Acumulados','Recientes'],barmode='group',color_discrete_sequence=['#FF441F','#FFAB99'])); st.metric('CV acumulado',f'{cv(a):.2f}%'); st.metric('CV reciente',f'{cv(b):.2f}%'); st.download_button('Exportar CSV',df.to_csv(index=False),'sharding.csv'); st.caption('Rangos estáticos correlacionados con tiempo; hash SHA-256 módulo N, no algoritmo MongoDB. Último 10% de inserciones.')
+    advanced_ui.sharding()
 elif page=='Replicación':
-    st.header('Simulación de disponibilidad'); active=[st.checkbox(f'Nodo {x} conectado',True) for x in 'ABC']; count=sum(active); st.metric('Miembros disponibles',f'{count}/3'); st.write('Mayoría requerida: 2'); primary=next((x for x,v in zip('ABC',active) if v),None) if count>=2 else None
-    st.write('Primario ilustrativo:',primary or 'Ninguno'); st.write('Escrituras mayoritarias:', 'Posibles tras elección' if primary else 'Suspendidas'); st.caption('Supone nodos elegibles y sincronizados. No mide RTO ni reproduce elecciones reales.')
+    advanced_ui.replication()
 elif db is None:
     st.info('Configura MONGODB_URI en Secrets para habilitar los módulos reales. Los simuladores funcionan sin conexión.')
 else:
@@ -108,4 +106,7 @@ else:
                     h={'$natural':1} if hint=='$natural' else hint
                     e=db.command('explain',{'find':'pedidos','filter':query,'hint':h},verbosity='executionStats')['executionStats']; results.append({'plan':hint,'documentos_examinados':e['totalDocsExamined'],'claves_examinadas':e['totalKeysExamined'],'devueltos':e['nReturned']})
                 df=pd.DataFrame(results); st.dataframe(df); st.session_state['indices']=df.to_csv(index=False); st.download_button('Exportar comparación',st.session_state['indices'],'indices.csv')
-    except Exception as exc: st.error('Operación no completada. Revisa permisos, esquema y conexión. Tipo: '+type(exc).__name__)
+    except Exception as exc:
+        st.error('Operación no completada. Revisa permisos, esquema y conexión. Tipo: '+type(exc).__name__)
+        if admin and isinstance(exc,OperationFailure):
+            st.info(f'Código MongoDB: {exc.code}. '+{121:'Validación documental rechazada; revisa esquema e índices.',13:'Permisos insuficientes.',11000:'Clave duplicada.',112:'Conflicto de escritura; vuelve a consultar el pedido.'}.get(exc.code,'Consulta la documentación del código de error.'))
