@@ -6,13 +6,17 @@ from bson import json_util
 from lab import *
 import db as store
 import advanced_ui
+import analytics_ui
 from pymongo.errors import OperationFailure
 st.set_page_config(page_title='Rappi NoSQL Lab',page_icon='📦',layout='wide')
-st.title('Rappi NoSQL Lab · v1.2')
+st.title('Rappi NoSQL Lab · v2.0')
 st.caption('Proyecto académico independiente · Datos exclusivamente sintéticos')
-page=st.sidebar.radio('Módulos',['Dashboard','Gestión de pedidos','Explorador NoSQL','Capacidad','Sharding','Replicación','Validación'])
+page=st.sidebar.radio('Módulos',['Dashboard','Gestión de pedidos','Explorador NoSQL','Capacidad','Sharding','Replicación','Validación','Analítica histórica','Data Lake y Big Data'])
 @st.cache_resource
 def connection(uri): return store.connect(uri)
+if page in ('Analítica histórica','Data Lake y Big Data'):
+    analytics_ui.render(page)
+    st.stop()
 admin=False
 with st.sidebar.expander('Administración'):
     password=st.text_input('Contraseña',type='password')

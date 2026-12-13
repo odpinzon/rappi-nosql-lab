@@ -14,3 +14,8 @@ Reemplazar app.py, db.py y lab.py en el repositorio existente. Mantener Secrets 
 
 ## Actualización v1.2
 Reemplazar app.py y añadir advanced.py y advanced_ui.py en la raíz. No cambia db.py, lab.py, dependencias ni esquemas. No requiere reinicialización. Los laboratorios exportan JSON con parámetros, CSV y gráficos HTML interactivos (sharding). Son modelos educativos, no pruebas de infraestructura. Diagnóstico administrativo muestra código MongoDB sin detalles sensibles.
+
+## Versión 2.0 — Actividad 6
+Se agregan Analítica histórica y Data Lake y Big Data. Copiar `app.py`, `analytics.py`, `analytics_ui.py`, `validacion_nb08.json` y la carpeta completa `rappi_analytics/` a la raíz del repositorio existente. No cambiar Secrets ni inicializar nuevamente MongoDB. Los nuevos módulos funcionan sin conexión a Atlas. Mantener requirements y configuración existentes. Los filtros son temporales (no cruzan ciudad y categoría, pues los agregados no tienen esa granularidad). Los promedios se ponderan por sus denominadores. Los datos son sintéticos y estáticos.
+
+Pruebas de despliegue: abrir ambos módulos sin contraseña; seleccionar ambos lotes y un día; comprobar métricas y exportaciones; volver a Dashboard, Explorador, Capacidad, Sharding, Replicación y Validación; con autorización administrativa probar creación, edición, transición y eliminación de un pedido sintético nuevo. No borrar datos existentes. CA07 queda pendiente hasta completar estas pruebas.

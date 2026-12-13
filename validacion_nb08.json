@@ -1,0 +1,122 @@
+{
+  "notebook": "NB08",
+  "fecha_utc": "2026-12-13T21:45:13.782064+00:00",
+  "spark": "3.5.6",
+  "modo": "local[2]",
+  "lotes": {
+    "nb01_seed42_10000_entregados": {
+      "persistencia": true,
+      "bronze_silver_campos_proyectados": true,
+      "campos_no_proyectados": {
+        "pedidos": [],
+        "eventos": []
+      },
+      "indicadores": {
+        "demanda_diaria": {
+          "filas": 28,
+          "conciliado": true
+        },
+        "demanda_ciudad": {
+          "filas": 140,
+          "conciliado": true
+        },
+        "valor_categoria": {
+          "filas": 84,
+          "conciliado": true
+        },
+        "entrega": {
+          "filas": 28,
+          "conciliado": true
+        },
+        "cancelacion": {
+          "filas": 28,
+          "conciliado": true
+        }
+      },
+      "resumen": {
+        "pedidos": 10000,
+        "eventos": 60000,
+        "valor_total_cop": 1657338000,
+        "valor_promedio_cop": 165733.8,
+        "entregados": 10000,
+        "cancelados": 0,
+        "activos": 0,
+        "tiempo_promedio_minutos": 40.0,
+        "tasa_cancelacion_pct": 0.0
+      },
+      "bytes": {
+        "bronze": 24901358,
+        "silver": 2124670,
+        "gold": 9472
+      }
+    },
+    "nb07_seed42_100000_mixto": {
+      "persistencia": true,
+      "bronze_silver_campos_proyectados": true,
+      "campos_no_proyectados": {
+        "pedidos": [],
+        "eventos": []
+      },
+      "indicadores": {
+        "demanda_diaria": {
+          "filas": 365,
+          "conciliado": true
+        },
+        "demanda_ciudad": {
+          "filas": 1825,
+          "conciliado": true
+        },
+        "valor_categoria": {
+          "filas": 1095,
+          "conciliado": true
+        },
+        "entrega": {
+          "filas": 365,
+          "conciliado": true
+        },
+        "cancelacion": {
+          "filas": 365,
+          "conciliado": true
+        }
+      },
+      "resumen": {
+        "pedidos": 100000,
+        "eventos": 555394,
+        "valor_total_cop": 13759306000,
+        "valor_promedio_cop": 137593.06,
+        "entregados": 85113,
+        "cancelados": 4899,
+        "activos": 9988,
+        "tiempo_promedio_minutos": 55.05092054092794,
+        "tasa_cancelacion_pct": 4.899
+      },
+      "bytes": {
+        "bronze": 196453916,
+        "silver": 10546046,
+        "gold": 44068
+      }
+    }
+  },
+  "criterios": {
+    "CA01": "CUMPLIDO",
+    "CA02": "CUMPLIDO",
+    "CA03": "CUMPLIDO_NB06",
+    "CA04": "CUMPLIDO_NB06_NB07",
+    "CA05": "CUMPLIDO_NB07",
+    "CA06": "CUMPLIDO",
+    "CA07": "PENDIENTE_INTEGRACION_Y_REGRESION",
+    "CA08": "PARCIAL_REVISION_FINAL_PENDIENTE"
+  },
+  "exportacion": {
+    "archivo": "NB08_recursos_analiticos.zip",
+    "bytes": 42290,
+    "sha256": "19fc215d81f2d4cb8873b34fbec118b84a65391254674cb5fc31e728e52b912f",
+    "archivos": 15,
+    "verificada": true
+  },
+  "limitaciones": [
+    "Spark local, no cluster distribuido",
+    "Comparacion Bronze/Silver limitada a campos proyectados; omisiones reportadas",
+    "No se realiza auditoria de seguridad ni despliegue Streamlit"
+  ]
+}
