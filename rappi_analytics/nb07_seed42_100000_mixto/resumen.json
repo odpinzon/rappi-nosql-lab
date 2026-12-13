@@ -1,0 +1,11 @@
+{
+  "pedidos": 100000,
+  "eventos": 555394,
+  "valor_total_cop": 13759306000,
+  "valor_promedio_cop": 137593.06,
+  "entregados": 85113,
+  "cancelados": 4899,
+  "activos": 9988,
+  "tiempo_promedio_minutos": 55.05092054092794,
+  "tasa_cancelacion_pct": 4.899
+}
