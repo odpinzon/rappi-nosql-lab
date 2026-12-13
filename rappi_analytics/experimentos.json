@@ -1,0 +1,205 @@
+{
+  "NB05": {
+    "pedidos": 10000,
+    "eventos": 60000,
+    "segundos_primera": 15.17,
+    "segundos_segunda": 14.442,
+    "idempotencia": true,
+    "persistencia_verificada": true
+  },
+  "NB06": {
+    "notebook": "NB06",
+    "lote_id": "nb01_seed42_10000_entregados",
+    "fecha_utc": "2026-12-13T21:11:58.155075+00:00",
+    "spark": "3.5.6",
+    "modo": "local[2]",
+    "python": "3.13.18",
+    "calidad": {
+      "pedidos_validos": 10000,
+      "eventos_validos": 60000,
+      "pedidos_rechazados": 0,
+      "eventos_rechazados": 0
+    },
+    "prueba_controlada": {
+      "pedidos_invalidos_detectados": 1,
+      "eventos_excluidos": 7,
+      "eventos_huerfanos_detectados": 1,
+      "pedidos_validos": 0,
+      "eventos_validos": 0
+    },
+    "bronze_bytes": 24901358,
+    "comparacion_equivalente": {
+      "pedidos": {
+        "registros": 10000,
+        "json_bytes": 8200335,
+        "parquet_bytes": 720298,
+        "reduccion_pct": 91.2162
+      },
+      "eventos_pedido": {
+        "registros": 60000,
+        "json_bytes": 16740000,
+        "parquet_bytes": 1404372,
+        "reduccion_pct": 91.6107
+      }
+    },
+    "json_total_bytes": 24940335,
+    "parquet_total_bytes": 2124670,
+    "reduccion_pct": 91.48098852721907,
+    "gold_bytes": 9472,
+    "indicadores": {
+      "pedidos": 10000,
+      "valor_promedio_cop": 165733.8,
+      "tiempo_promedio_minutos": 40.0,
+      "cancelados": 0,
+      "tasa_cancelacion_pct": 0.0
+    },
+    "conciliacion": true,
+    "publicacion_verificada": true,
+    "segundos_flujo": 69.761
+  },
+  "NB07": {
+    "notebook": "NB07",
+    "fecha_utc": "2026-12-13T21:33:48.360183+00:00",
+    "spark": "3.5.6",
+    "modo": "local[2]",
+    "python": "3.13.18",
+    "cpu_logicos": 2,
+    "semilla": 42,
+    "lote_publicado": "nb07_seed42_100000_mixto",
+    "persistencia_nb06": true,
+    "escenarios": [
+      {
+        "pedidos": 10000,
+        "eventos": 55464,
+        "documentos": 65464,
+        "segundos_calentamiento": 22.667769263999958,
+        "segundos_ejecuciones": [
+          8.299657138000043,
+          5.416648886999951,
+          5.96082047699997
+        ],
+        "mediana_segundos": 5.96082047699997,
+        "registros_por_segundo": 10982.380739798336,
+        "bronze_bytes": 19635263,
+        "silver_bytes": 1158308,
+        "gold_bytes": 36546,
+        "conciliacion": true,
+        "indicadores": {
+          "pedidos": 10000,
+          "eventos": 55464,
+          "entregados": 8513,
+          "cancelados": 506,
+          "activos": 981,
+          "valor_total": 1391332500,
+          "minutos_entrega": 467150.0
+        }
+      },
+      {
+        "pedidos": 50000,
+        "eventos": 277582,
+        "documentos": 327582,
+        "segundos_calentamiento": 10.176901658000133,
+        "segundos_ejecuciones": [
+          9.199863563999997,
+          6.829769314000032,
+          9.665134768000144
+        ],
+        "mediana_segundos": 9.199863563999997,
+        "registros_por_segundo": 35607.267186207166,
+        "bronze_bytes": 98197057,
+        "silver_bytes": 5491733,
+        "gold_bytes": 41608,
+        "conciliacion": true,
+        "indicadores": {
+          "pedidos": 50000,
+          "eventos": 277582,
+          "entregados": 42539,
+          "cancelados": 2494,
+          "activos": 4967,
+          "valor_total": 6898573500,
+          "minutos_entrega": 2341105.0
+        }
+      },
+      {
+        "pedidos": 100000,
+        "eventos": 555394,
+        "documentos": 655394,
+        "segundos_calentamiento": 13.232690368000021,
+        "segundos_ejecuciones": [
+          11.788587667000002,
+          10.585141277000048,
+          10.759170292999897
+        ],
+        "mediana_segundos": 10.759170292999897,
+        "registros_por_segundo": 60914.920217073864,
+        "bronze_bytes": 196453916,
+        "silver_bytes": 10546046,
+        "gold_bytes": 44068,
+        "conciliacion": true,
+        "indicadores": {
+          "pedidos": 100000,
+          "eventos": 555394,
+          "entregados": 85113,
+          "cancelados": 4899,
+          "activos": 9988,
+          "valor_total": 13759306000,
+          "minutos_entrega": 4685549.0
+        }
+      }
+    ],
+    "consulta_equivalente": true,
+    "consulta_resultado": [
+      {
+        "ciudad": "Barranquilla",
+        "pedidos": 1007,
+        "valor_cop": 135097000
+      },
+      {
+        "ciudad": "Bogotá",
+        "pedidos": 3689,
+        "valor_cop": 507018500
+      },
+      {
+        "ciudad": "Cali",
+        "pedidos": 1404,
+        "valor_cop": 189319500
+      },
+      {
+        "ciudad": "Medellín",
+        "pedidos": 1800,
+        "valor_cop": 245981000
+      },
+      {
+        "ciudad": "Villavicencio",
+        "pedidos": 703,
+        "valor_cop": 93877000
+      }
+    ],
+    "publicacion_verificada": true,
+    "alcance_medicion": "Lectura JSON, escritura Silver, lectura Silver y escritura Gold; no incluye generación, validación posterior ni publicación Drive.",
+    "particionamiento": {
+      "sin_particion": {
+        "segundos": [
+          0.41194297800007007,
+          0.4005257569999685,
+          0.4075330999999096
+        ],
+        "bytes": 3176212,
+        "archivos_totales": 2,
+        "mediana_segundos": 0.4075330999999096,
+        "archivos_candidatos": 2
+      },
+      "con_particion": {
+        "segundos": [
+          0.4617473040000277,
+          0.4016840229999161,
+          0.44896589099994344
+        ],
+        "bytes": 3205744,
+        "archivos_totales": 12,
+        "mediana_segundos": 0.44896589099994344,
+        "archivos_candidatos": 1
+      }
+    }
+  }
+}

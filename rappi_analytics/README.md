@@ -1,1 +1,2 @@
-
+# Recursos analíticos Rappi NoSQL Lab
+Datos exclusivamente sintéticos. Cada lote contiene cinco CSV diarios o desglosados por fecha y ciudad/categoría, y resumen.json. Fecha UTC de creación del pedido. Valor en COP de productos, no ingresos. Entrega solo pedidos entregados; cancelación sobre todos los pedidos. Para filtros de periodo, sumar numeradores y denominadores antes de calcular promedios y tasas. Los lotes son independientes y no deben sumarse. NB01: todos entregados; NB07: estados mixtos. No contiene datos individuales ni credenciales. Integración Streamlit pendiente.

@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "fecha_utc": "2026-12-13T21:45:13.782064+00:00",
+  "datos_sinteticos": true,
+  "lotes": [
+    "nb01_seed42_10000_entregados",
+    "nb07_seed42_100000_mixto"
+  ],
+  "archivos": {
+    "README.md": {
+      "bytes": 590,
+      "sha256": "22c88104387635e4d0844c801e0a27d0026c91d3051ec3aaf97d29207866cda3"
+    },
+    "experimentos.json": {
+      "bytes": 5565,
+      "sha256": "9a83400c98ae5a83e305ebe1f521a224796f33f8335d4be92fd31a9c069e6d5b"
+    },
+    "nb01_seed42_10000_entregados/cancelacion.csv": {
+      "bytes": 651,
+      "sha256": "f3dd7b483946e2efc81e27a3ad858219f12b34273ee688e5b0a6f783b4daea58"
+    },
+    "nb01_seed42_10000_entregados/demanda_ciudad.csv": {
+      "bytes": 3496,
+      "sha256": "89023c6d1eca58e6188e8c84439d0a010ffbce5fca841bf74c9fe7d2e021b9b7"
+    },
+    "nb01_seed42_10000_entregados/demanda_diaria.csv": {
+      "bytes": 463,
+      "sha256": "ebd98a1e4f51206534410790183b9da71211cf10f3e1c6ab215915d613bc36f1"
+    },
+    "nb01_seed42_10000_entregados/entrega.csv": {
+      "bytes": 860,
+      "sha256": "f708cc99367b02b3cbdebd1839abd6a6d1a9ff27a687b2fb3fa21cc8ac74196b"
+    },
+    "nb01_seed42_10000_entregados/resumen.json": {
+      "bytes": 233,
+      "sha256": "fa8f20c8d6e7203eb6e3276e13f4743ed3f138e89fbf5cdaf5bb501349a721d4"
+    },
+    "nb01_seed42_10000_entregados/valor_categoria.csv": {
+      "bytes": 4563,
+      "sha256": "d27f2a2926e2feca9827f2a73fd9c44edbd1a4b0b0972f5afc35155f57a8f979"
+    },
+    "nb07_seed42_100000_mixto/cancelacion.csv": {
+      "bytes": 13399,
+      "sha256": "4438c99de5c90ff8958ba323863f13fc74e68ec27f800e893c2fbd66ac20e784"
+    },
+    "nb07_seed42_100000_mixto/demanda_ciudad.csv": {
+      "bytes": 45990,
+      "sha256": "c97b4e5eb02a50bc0b01b2e4d9ebeb5886351ce0b79b3399b1264678f861892f"
+    },
+    "nb07_seed42_100000_mixto/demanda_diaria.csv": {
+      "bytes": 5855,
+      "sha256": "9a609ad70b3debbf56997dd00563a50c4f63b7af7592dae362d336c24fada489"
+    },
+    "nb07_seed42_100000_mixto/entrega.csv": {
+      "bytes": 15288,
+      "sha256": "541eca432bf0114b423f243faaf45f34bc27835742012b60792843bdc45be4f5"
+    },
+    "nb07_seed42_100000_mixto/resumen.json": {
+      "bytes": 258,
+      "sha256": "08fb3e842ba7c1b18bec105db4a4fe6b335148d35346764e9a579af299602382"
+    },
+    "nb07_seed42_100000_mixto/valor_categoria.csv": {
+      "bytes": 58529,
+      "sha256": "eab009c90e35596017da22f4eba7fa2874214ce39c2e15a13178248676e570bd"
+    }
+  }
+}
